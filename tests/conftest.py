@@ -21,7 +21,7 @@ def azurite():
         if cmd is None:
             pytest.skip("Azurite not available (install Node.js, then `npm i -g azurite`)")
         loc = tempfile.mkdtemp(prefix="azurite-")
-        proc = subprocess.Popen(cmd + ["--silent", "--location", loc, "--blobPort", "10000"],
+        proc = subprocess.Popen(cmd + ["--silent", "--skipApiVersionCheck", "--location", loc, "--blobPort", "10000"],
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(120):
             if _port_open():
