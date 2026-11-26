@@ -1,0 +1,11 @@
+.venv/
+.azurite/
+__pycache__/
+.pytest_cache/
+*.pyc
+local.settings.json
+results/curated/
+results/gold/
+spark-warehouse/
+metastore_db/
+derby.log

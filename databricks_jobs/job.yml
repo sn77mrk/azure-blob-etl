@@ -1,0 +1,22 @@
+# Databricks job definition (Jobs API 2.1 style) for the gold layer. Not yet run on a workspace.
+# Replace <storage> with the storage account name; the cluster needs access to the container
+# (service principal or storage key in the cluster Spark config / secret scope).
+name: orders-gold
+tasks:
+  - task_key: daily_revenue
+    spark_python_task:
+      python_file: databricks_jobs/daily_revenue_job.py
+      parameters:
+        - --input
+        - abfss://curated@<storage>.dfs.core.windows.net/
+        - --output
+        - abfss://gold@<storage>.dfs.core.windows.net/
+        - --format
+        - delta
+    new_cluster:
+      spark_version: 15.4.x-scala2.12
+      node_type_id: Standard_DS3_v2
+      num_workers: 1
+schedule:
+  quartz_cron_expression: "0 0 6 * * ?"
+  timezone_id: Europe/Warsaw
