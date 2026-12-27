@@ -1,5 +1,7 @@
 # azure-blob-etl
 
+[![ci](https://github.com/sn77mrk/azure-blob-etl/actions/workflows/ci.yml/badge.svg)](https://github.com/sn77mrk/azure-blob-etl/actions/workflows/ci.yml)
+
 CSV orders land in **Azure Blob Storage**; a Python **Azure Function** (blob trigger) validates them and writes clean
 Parquet, a quarantine file with a reject reason per bad row, and a manifest. A **Spark job** (Databricks-ready) builds the
 gold tables. Infrastructure is described in **Bicep**; CI runs the tests against the **Azurite** Blob emulator.
